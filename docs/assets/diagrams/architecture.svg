@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" role="img" aria-label="BackupVault architecture: the web app proxies to the API. The API, agent gateway and worker share PostgreSQL, Redis and object storage for logs. Agents on your servers connect outbound to the gateway, read your databases and files, encrypt, and write to your destinations.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6478"/></marker></defs>
+<rect width="1100" height="540" rx="18" fill="#f5f7fb"/>
+<g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#111827">
+<text x="40" y="40" font-weight="700" font-size="14" fill="#0b6e8a">Control plane (metadata and sealed secrets, never backup plaintext)</text>
+<rect x="40" y="70" width="190" height="86" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="135.0" y="96" text-anchor="middle" font-weight="700" fill="#111827">Web app</text><text x="135.0" y="117" text-anchor="middle" font-size="12" fill="#5b6478">Next.js dashboard</text><text x="135.0" y="135" text-anchor="middle" font-size="12" fill="#5b6478">proxies /api</text>
+<rect x="300" y="70" width="210" height="86" rx="12" fill="#d9eff5" stroke="#0b6e8a"/><text x="405.0" y="96" text-anchor="middle" font-weight="700" fill="#0b6e8a">API</text><text x="405.0" y="117" text-anchor="middle" font-size="12" fill="#5b6478">auth, roles, jobs,</text><text x="405.0" y="135" text-anchor="middle" font-size="12" fill="#5b6478">restore planning</text>
+<rect x="300" y="180" width="210" height="86" rx="12" fill="#d9eff5" stroke="#0b6e8a"/><text x="405.0" y="206" text-anchor="middle" font-weight="700" fill="#0b6e8a">Worker</text><text x="405.0" y="227" text-anchor="middle" font-size="12" fill="#5b6478">schedule, verify, repair,</text><text x="405.0" y="245" text-anchor="middle" font-size="12" fill="#5b6478">retention, tests, alerts</text>
+<rect x="300" y="290" width="210" height="70" rx="12" fill="#d9eff5" stroke="#0b6e8a"/><text x="405.0" y="316" text-anchor="middle" font-weight="700" fill="#0b6e8a">Agent gateway</text><text x="405.0" y="337" text-anchor="middle" font-size="12" fill="#5b6478">signed operations</text>
+<rect x="600" y="70" width="220" height="66" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="710.0" y="96" text-anchor="middle" font-weight="700" fill="#111827">PostgreSQL 16</text><text x="710.0" y="117" text-anchor="middle" font-size="12" fill="#5b6478">state, queue, audit log</text>
+<rect x="600" y="150" width="220" height="66" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="710.0" y="176" text-anchor="middle" font-weight="700" fill="#111827">Redis 7</text><text x="710.0" y="197" text-anchor="middle" font-size="12" fill="#5b6478">wake-ups, limits, cache</text>
+<rect x="600" y="230" width="220" height="66" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="710.0" y="256" text-anchor="middle" font-weight="700" fill="#111827">S3 or disk</text><text x="710.0" y="277" text-anchor="middle" font-size="12" fill="#5b6478">archived run logs</text>
+<rect x="870" y="70" width="190" height="66" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="965.0" y="96" text-anchor="middle" font-weight="700" fill="#111827">KMS or master key</text><text x="965.0" y="117" text-anchor="middle" font-size="12" fill="#5b6478">seals secrets</text>
+<rect x="870" y="170" width="190" height="86" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="965.0" y="196" text-anchor="middle" font-weight="700" fill="#111827">Notifications</text><text x="965.0" y="217" text-anchor="middle" font-size="12" fill="#5b6478">webhook, Slack,</text><text x="965.0" y="235" text-anchor="middle" font-size="12" fill="#5b6478">Discord, email</text>
+<path d="M230 113H298" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M510 100H598" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M510 210L598 125" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M510 225L598 188" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M510 240L598 262" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M820 103H868" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M510 252C640 340 790 320 868 235" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="40" y="404" font-weight="700" font-size="14" fill="#0b6e8a">Your infrastructure</text>
+<rect x="40" y="420" width="260" height="90" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="170.0" y="446" text-anchor="middle" font-weight="700" fill="#111827">Databases and files</text><text x="170.0" y="467" text-anchor="middle" font-size="12" fill="#5b6478">PostgreSQL, MySQL, MariaDB,</text><text x="170.0" y="485" text-anchor="middle" font-size="12" fill="#5b6478">SQLite, directory trees</text>
+<rect x="380" y="420" width="260" height="90" rx="12" fill="#d9eff5" stroke="#0b6e8a"/><text x="510.0" y="446" text-anchor="middle" font-weight="700" fill="#0b6e8a">backupvault-agent (Go)</text><text x="510.0" y="467" text-anchor="middle" font-size="12" fill="#5b6478">dump or tar, zstd,</text><text x="510.0" y="485" text-anchor="middle" font-size="12" fill="#5b6478">AES-256-GCM, upload, restore</text>
+<rect x="760" y="420" width="300" height="90" rx="12" fill="#ffffff" stroke="#dde4f0"/><text x="910.0" y="446" text-anchor="middle" font-weight="700" fill="#111827">Destinations</text><text x="910.0" y="467" text-anchor="middle" font-size="12" fill="#5b6478">local or mounted path,</text><text x="910.0" y="485" text-anchor="middle" font-size="12" fill="#5b6478">S3-compatible bucket, SFTP</text>
+<path d="M300 465H378" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M640 465H758" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M450 418L420 362" fill="none" stroke="#5b6478" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="445" y="394" text-anchor="start" font-size="11.5" fill="#5b6478">outbound long poll</text>
+</g>
+</svg>

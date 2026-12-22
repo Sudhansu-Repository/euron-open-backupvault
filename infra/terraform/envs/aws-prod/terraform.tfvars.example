@@ -1,0 +1,22 @@
+# Copy to terraform.tfvars (git-ignored) and replace every placeholder.
+region      = "us-east-1"
+name_prefix = "acme-backupvault-prod" # the objects bucket name derives from this: make it globally unique
+
+hostname        = "backupvault.example.com"
+agents_hostname = "agents.backupvault.example.com"       # agents on your servers call home here
+certificate_arn = "<ACM_CERTIFICATE_ARN>"    # same region, covering hostname and agents_hostname
+route53_zone_id = "<ROUTE53_HOSTED_ZONE_ID>" # or remove and CNAME both names to load_balancer_dns_name
+
+# The image tag pushed to the ecr_repositories output (git commit or release).
+image_tag = "0.1.0"
+
+
+# alarm_email               = "oncall@example.com"
+# metrics_allowed_cidrs     = ["203.0.113.10/32"] # your Prometheus egress address
+# backup_failure_threshold   = 3
+# recovery_failure_threshold = 3
+# A verified SES sender turns on e-mail notifications through SES.
+# ses_from_address = "backupvault@example.com"
+
+# Extra non-secret settings (see docs/guides/configuration.md).
+# api_extra_environment = { VERIFY_INTERVAL_DAYS = "3", RECOVERY_FRESH_DAYS = "14" }

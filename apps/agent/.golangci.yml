@@ -1,0 +1,35 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - gosec
+    - errorlint
+    - misspell
+    - unconvert
+  settings:
+    errcheck:
+      # Closing a response body or connection we are done with has nothing to recover.
+      exclude-functions:
+        - (io.ReadCloser).Close
+        - (io.Closer).Close
+        - (net.Conn).Close
+        - (*crypto/tls.Conn).Close
+        # Cleanup of temporary files and destination stores on the way out of a function.
+        - (*os.File).Close
+        - os.Remove
+        - os.RemoveAll
+        - (github.com/euron-sde-team/euron-open-backupvault/apps/agent/internal/dest.Store).Close
+    gosec:
+      excludes:
+        # The agent runs Docker and writes its own config by design; paths come from
+        # its configuration file, never from the network.
+        - G304
+        - G306
+        # Command line paths of the standalone restore tool are the operator's own input.
+        - G703
+        # Conversions between sizes and 32-bit chunk counters are bounded by the artifact
+        # format (1 MiB chunks, checked lengths) and covered by the format tests.
+        - G115
+formatters:
+  enable:
+    - gofmt
